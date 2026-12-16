@@ -176,7 +176,7 @@ test.describe('Đăng nhập Toolshop: nhóm thường', () => {
       expect(me.email).toBe(users.customer.email);
     });
 
-    test('TC-006 Kiểm soát truy cập: token giả trong sessionStorage (khoá auth-token) không vào được trang tài khoản', { tag: ['@AC-1', '@security'] }, async ({ page, loginPage, accountPage, evidence }) => {
+    test('TC-006 Kiểm soát truy cập: token giả trong sessionStorage (khoá auth-token) không vào được trang tài khoản', { tag: ['@AC-1', '@security', '@BUG-04'] }, async ({ page, request, loginPage, accountPage, evidence }) => {
       await loginPage.goto();
       // The UI keeps its token in sessionStorage 'auth-token' (read on the live site); TD-07 goes there (also localStorage)
       await loginPage.writeToken(loginData.fakeToken);
@@ -188,10 +188,16 @@ test.describe('Đăng nhập Toolshop: nhóm thường', () => {
       await page.goto('about:blank');
       expect(await page.evaluate(() => location.href), 'ứng dụng đã được dỡ khỏi tab trước bước 3').toBe('about:blank');
       await accountPage.open();
-      await expect(page, 'bước 3: URL chuyển về /#/auth/login').toHaveURL(LOGIN_URL);
-      await expect(loginPage.submitButton, 'bước 3: form đăng nhập hiện').toBeVisible();
-      await expect(accountPage.heading, 'bước 3: không hiện tiêu đề trang tài khoản').toBeHidden();
+      // Hard: the app must leave /#/account. Staying there with a fake token is a security failure, a real red (not BUG-04).
+      await expect(page, 'bước 3: không ở lại /#/account với token giả').not.toHaveURL(/\/#\/account/);
+      // Security part, correct today (Q23): no account content, the API refuses the fake token.
+      await expect.soft(accountPage.heading, `bước 3: không hiện tiêu đề trang tài khoản ${CORRECT}`).toBeHidden();
+      expect.soft((await getMe(request, loginData.fakeToken)).status, `GET /users/me với token giả trả 401 ${CORRECT}`).toBe(401);
+      // Redirect target (Q23, BUG-04 Low): this build lands on the home page /#/, not on the login page.
+      await expect.soft(page, 'bước 3: URL chuyển về /#/auth/login').toHaveURL(LOGIN_URL);
+      await expect.soft(loginPage.submitButton, 'bước 3: form đăng nhập hiện').toBeVisible();
       await evidence.shot('Mở /#/account với token giả', { highlight: loginPage.submitButton, note: 'Phải ở trang đăng nhập, không hiện trang tài khoản' });
+      gateThenFail('BUG-04: token giả mở /#/account thì về trang chủ /#/, không về trang đăng nhập như khi không có token');
     });
 
     test('TC-007 Ô mật khẩu che ký tự, nút mắt hiện / ẩn mật khẩu', { tag: ['@AC-1'] }, async ({ loginPage, evidence }) => {

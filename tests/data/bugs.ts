@@ -6,4 +6,5 @@ export const BUG_TICKETS: Record<string, string> = {
   'BUG-01': '[id_bug_1]',
   'BUG-02': '[id_bug_2]',
   'BUG-03': '[id_bug_3]',
+  'BUG-04': '[id_bug_4]',
 };

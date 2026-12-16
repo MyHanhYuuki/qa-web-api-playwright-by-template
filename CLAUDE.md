@@ -31,7 +31,7 @@ Hai file nói khác nhau: theo thứ tự hiệu lực ở `docs/qa-kit/rules-co
 ## Bắt đầu chức năng mới
 - Yêu cầu test mới: chạy tiếp nhận `[0a]` trước; không gửi request tới hệ thống khi `intake.md` chưa có `Chốt HITL #0` (`docs/qa-kit/pipeline-principles-core.md` mục 3.2).
 - Đặt tên `<feature>` theo `pipeline-web-api-playwright.md` mục 7.
-- Số `BUG-xx` trống tiếp theo: BUG-04.
+- Số `BUG-xx` trống tiếp theo: BUG-05.
 - Seed lại dữ liệu: lần chạy được tự chạy lệnh seed, chỉ trong nhóm `@lockout`, chỉ với Toolshop cục bộ, không trên CI (Q22, `Chốt HITL #0 (bổ sung 2)`).
 - Khoá tài khoản chỉ với customer2. Ngân sách request: 300 mỗi phiên khám phá; lần chạy chính thức trên Toolshop cục bộ không giới hạn (`Chốt HITL #0 (bổ sung 3)`).
 
