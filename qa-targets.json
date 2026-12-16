@@ -1,0 +1,9 @@
+{
+  "targets": [
+    { "origin": "http://127.0.0.1:4200", "role": "UI under test" },
+    { "origin": "http://127.0.0.1:8091", "role": "API under test" }
+  ],
+  "loopbackAliases": true,
+  "explorationBudget": 300,
+  "allowedEmails": ["@practicesoftwaretesting.com"]
+}
