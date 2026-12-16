@@ -51,3 +51,13 @@ Phiếu câu hỏi duy nhất của feature: mục "Tiếp nhận" đã trả l�
 
 ### Câu hỏi non-blocking
 Không có.
+
+## Bước 3
+
+### Câu hỏi blocking
+| # | Câu hỏi | Context | Đề xuất | Trả lời | Trạng thái | Ảnh hưởng tới test |
+|---|---|---|---|---|---|---|
+| Q23 | TC-006: token giả trong sessionStorage, mở thẳng `/#/account` sau khi app khởi động lại thì về trang chủ `/#/` (menu hiện "Sign in", không lộ nội dung tài khoản, `GET /users/me` trả 401), không về `/#/auth/login` như expected. Không có token thì app về `/#/auth/login`. Đây là bug hay expected cần sửa? | Fix review script-gen L1 (2026-12-16): bản test cũ xanh giả vì không khởi động lại app; requirement không nói trang đích khi chưa đăng nhập | Ghi BUG-04 mức Low (chuyển hướng không nhất quán giữa token giả và không token); phần không lộ tài khoản và 401 giữ là CORRECT; expected giữ nguyên (C-48) | | Open | TC-006 (đang đỏ, chưa gắn known-bug) |
+
+### Câu hỏi non-blocking
+Không có.

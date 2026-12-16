@@ -17,7 +17,7 @@ Dữ liệu và thông báo dùng cho 19 test case của màn hình đăng nhậ
 | TD-04 | Email không tồn tại (AC-4) | `qa-ac4-<runId>@example.com` | TC-014 |
 | TD-05 | Email sai định dạng thiếu @ | `abc<runId>` (gốc `abc` đã thử ở O-08) | TC-012 |
 | TD-06 | Biến thể email sai định dạng | `user<runId>@` (thiếu tên miền); `us er<runId>@example.com` (khoảng trắng); `user<runId>@@example.com` (hai dấu @) | TC-013 |
-| TD-07 | Token giả | `fake-token-qa` ghi vào khoá token của localStorage (tên khoá đọc ở bước 3) | TC-006 |
+| TD-07 | Token giả | `fake-token-qa` ghi vào khoá token `auth-token` của sessionStorage (nơi UI giữ token, đọc ở bước 3; ghi thêm localStorage) | TC-006 |
 | TD-08 | Trang con của tài khoản | danh sách đường dẫn đọc từ menu / route của `/#/account` ở bước 3, ghi vào `tests/data/`; có ít nhất 1 đường dẫn có tham số URL | TC-005 |
 | TD-09 | Email không tồn tại (AC-6) | `qa-ac6-<runId>@example.com` | TC-016 |
 | TD-10 | Email không tồn tại (AC-5 × AC-6) | `qa-lock-<runId>@example.com` | TC-018 |
@@ -42,5 +42,17 @@ Quy ước:
 - Dấu câu in được được chấp nhận, kể cả dấu nháy cong, ngoặc kép cong, gạch dài, dấu ba chấm.
 - Câu chưa có trong MSG-xx: người đọc xác nhận là câu tiếng Anh (M2).
 
-## Chờ bước 3
-- Chữ hoặc locator tiêu đề trang tài khoản (oracle nhận diện trang ở TC-001 → 004): ghi vào đây khi script-gen đọc được trang.
+## Chờ bước 3: locator và giá trị đã đọc
+Đọc trên Toolshop cục bộ ở bước 3 (script-gen), trừ dòng ghi "giả định".
+
+| Mục | Giá trị | Nguồn |
+|---|---|---|
+| Tiêu đề trang tài khoản (oracle nhận diện trang ở TC-001 → 004) | `<h1 data-test="page-title">My account</h1>`; test dùng `getByRole('heading', { name: 'My account', level: 1 })` | Quan sát; `tests/pages/AccountPage.ts` |
+| Đăng xuất | menu người dùng `nav-user-menu` → mục `nav-sign-out` | Quan sát; `AccountPage.signOut()` |
+| Nút mắt của ô mật khẩu | nút duy nhất trong `app-password-input` (chỉ có icon, không có tên) | Quan sát; `LoginPage.eyeButton` |
+| Nơi lưu token | sessionStorage, khoá `auth-token` (không phải localStorage) | Quan sát sau một lần đăng nhập thật; `LoginPage.TOKEN_KEY` |
+| Lỗi gắn ô `email-error`, `password-error` | Giả định, chưa thấy: bản này không hiện lỗi theo ô (BUG-02, BUG-03); đặt theo cách đặt tên `<ô>-error` của `login-error` đã thấy. Thông báo lỗi khi test fail kèm mọi `[data-test$="-error"]` để chẩn đoán (không là oracle) | `LoginPage.emailError`, `passwordError`, `anyError` |
+
+## Ngân sách request (PW-24)
+- **Ước lượng**: khoảng 65 request mỗi lần mở một phiên trình duyệt mới (trang, tài nguyên, API khởi động). Lần chạy chính thức (nhóm thường + nhóm `@lockout`) mở khoảng 45 phiên: khoảng 2.900 → 3.000 request, cộng `GET /users/me`, `GET /status`; trong đó khoảng 45 `POST /users/login`. Biên sai số khoảng ±20 %; executor đo lại ở lần chạy đầu (LPW-14).
+- **Ngân sách**: lần chạy chính thức trên Toolshop cục bộ không giới hạn; 300 request chỉ áp dụng cho mỗi phiên khám phá (`Chốt HITL #0 (bổ sung 3)`, intake.md).

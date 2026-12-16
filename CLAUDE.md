@@ -4,7 +4,7 @@
 
 - **Phiên bản kit**: v0.2.0 (đang hoàn thiện)
 - **Topic**: web-api-playwright
-- **Hệ thống test**: Toolshop, UI http://127.0.0.1:4200, API http://127.0.0.1:8091; riêng, cục bộ
+- **Hệ thống test**: Toolshop, UI http://127.0.0.1:4200, API http://127.0.0.1:8091; riêng, cục bộ. Mô tả, link nguồn và giấy phép: `docs/he-thong-duoc-test.md`
 - **Người duyệt**: chủ đồ án ở mọi cổng HITL; priority: chủ đồ án đóng vai PO (QA đề xuất, PO chốt)
 
 ## Đọc trước
@@ -33,7 +33,7 @@ Hai file nói khác nhau: theo thứ tự hiệu lực ở `docs/qa-kit/rules-co
 - Đặt tên `<feature>` theo `pipeline-web-api-playwright.md` mục 7.
 - Số `BUG-xx` trống tiếp theo: BUG-04.
 - Seed lại dữ liệu: lần chạy được tự chạy lệnh seed, chỉ trong nhóm `@lockout`, chỉ với Toolshop cục bộ, không trên CI (Q22, `Chốt HITL #0 (bổ sung 2)`).
-- Khoá tài khoản chỉ với customer2; ngân sách 300 request mỗi lần chạy chính thức.
+- Khoá tài khoản chỉ với customer2. Ngân sách request: 300 mỗi phiên khám phá; lần chạy chính thức trên Toolshop cục bộ không giới hạn (`Chốt HITL #0 (bổ sung 3)`).
 
 ## Xử lý phát hiện review, báo tiến độ, tài liệu
 Theo `docs/qa-kit/rules-core.md` C-24 đến C-34 (ngôn ngữ tài liệu: tiếng Việt).

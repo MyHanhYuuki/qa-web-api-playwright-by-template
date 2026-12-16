@@ -1,16 +1,31 @@
 import { test as base, expect, type BrowserContext, type BrowserContextOptions } from '@playwright/test';
 import { Evidence } from '../utils/evidence';
 import { guardContext, guardRequest } from '../utils/target-guard';
+import { LoginPage } from '../pages/LoginPage';
+import { AccountPage } from '../pages/AccountPage';
 
 /*
  * Shared fixtures of the starter. Project-specific fixtures (Page Objects, "logged in" preconditions, test accounts)
  * are added at step 0 / step 3 (tooling-web-api-playwright.md section 6), next to the ones below.
  */
+/** Bounded wait for the login button of a new session (a local page load takes ~1–3 s). */
+const FORM_WAIT_MS = 10_000;
+
 type Fixtures = {
   /** Annotated screenshots + video per test case (active only with EVIDENCE=1). */
   evidence: Evidence;
   /** A SECOND, independent browser session with the C-47 guard attached (e.g. two users at once). Closed after the test. */
   newContext: (options?: BrowserContextOptions) => Promise<BrowserContext>;
+  /** Login screen Page Object on the test's own page (not opened yet). */
+  loginPage: LoginPage;
+  /** Account page / user menu Page Object on the test's own page. */
+  accountPage: AccountPage;
+  /**
+   * Opens the login screen in a NEW guarded browser session (empty storage): one per variant / attempt. Waits at most
+   * FORM_WAIT_MS for the login button (review N4): by default a missing button throws (clear red, not a hang to the
+   * test timeout); `{ allowMissingForm: true }` returns the page anyway so the caller can record it and go on.
+   */
+  freshLogin: (options?: { allowMissingForm?: boolean }) => Promise<LoginPage>;
 };
 
 export const test = base.extend<Fixtures>({
@@ -36,6 +51,26 @@ export const test = base.extend<Fixtures>({
       return context;
     });
     for (const c of contexts) await c.close();
+  },
+
+  loginPage: async ({ page }, use) => {
+    await use(new LoginPage(page));
+  },
+
+  accountPage: async ({ page }, use) => {
+    await use(new AccountPage(page));
+  },
+
+  freshLogin: async ({ newContext }, use) => {
+    await use(async ({ allowMissingForm = false } = {}) => {
+      const loginPage = new LoginPage(await (await newContext()).newPage());
+      try {
+        await loginPage.goto({ timeout: FORM_WAIT_MS });
+      } catch (e) {
+        if (!allowMissingForm) throw e;
+      }
+      return loginPage;
+    });
   },
 
   /**

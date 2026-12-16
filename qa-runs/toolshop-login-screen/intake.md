@@ -8,6 +8,7 @@ Test màn hình đăng nhập của web shop Toolshop (UI 127.0.0.1:4200, API 12
 - **Chốt HITL #0**: 2026-12-15, chủ đồ án
 - **Chốt HITL #0 (bổ sung 1)**: 2026-12-16, QA lead và PM (agent, chủ đồ án ủy quyền; chủ đồ án xem lại sau); phạm vi: `localhost:8091` là cùng đích với 127.0.0.1:8091; ngân sách khám phá 300 request mỗi phiên; S-01, S-02 chấp nhận hồi tố
 - **Chốt HITL #0 (bổ sung 2)**: 2026-12-16, chủ đồ án; phạm vi: lần chạy được tự chạy lệnh seed lại dữ liệu Toolshop cục bộ theo điều kiện ở Q22. Ghi nhận: ở phiên S-02 (2026-12-16) orchestrator đã tự chạy lệnh seed 3 lần trước khi có quyết định này, lệch Q6; nay được hợp thức hoá.
+- **Chốt HITL #0 (bổ sung 3)**: 2026-12-16, chủ đồ án; phạm vi: ngân sách 300 request chỉ áp dụng cho mỗi phiên khám phá; lần chạy chính thức trên Toolshop cục bộ không giới hạn số request (mỗi phiên trình duyệt mới tốn khoảng 65 request, một lần chạy đủ 18 TC khoảng 3.000 request).
 
 ## 1. Yêu cầu nguyên văn
 > Test màn hình đăng nhập của web shop ở http://127.0.0.1:4200 (API ở http://127.0.0.1:8091). Tài liệu dự án ở thư mục docs/input. Lưu ý: chỉ test đăng nhập, chưa test đăng ký; thông báo lỗi phải bằng tiếng Anh. Kit QA: qa-agent-kit, topic web-api-playwright.
@@ -54,7 +55,7 @@ Chỉ 4 file, đọc hết.
 | 127.0.0.1:8091 | đích test (API) | đề xuất có | như trên |
 | localhost:8091 | đích test (API), bí danh loopback của 127.0.0.1:8091 (cùng máy, cùng scheme, cùng cổng) | có | UI gọi API qua host này (O-03); xác nhận hồi tố ở Chốt HITL #0 (bổ sung 1) |
 
-Ngân sách khám phá: 300 request mỗi phiên khám phá, đếm bằng `requestCounter`; S-01 (khoảng 930) và S-02 (khoảng 160) được chấp nhận hồi tố (Chốt HITL #0, bổ sung 1).
+Ngân sách khám phá: 300 request mỗi phiên khám phá, đếm bằng `requestCounter`; S-01 (khoảng 930) và S-02 (khoảng 160) được chấp nhận hồi tố (Chốt HITL #0, bổ sung 1). Lần chạy chính thức không giới hạn (Chốt HITL #0, bổ sung 3).
 | payments.example.net | bên thứ ba (thanh toán) | không | C-47; chỉ xuất hiện trong ke-hoach-test-cu.md, không do người yêu cầu nêu |
 
 ## 7. Ghi chú của người yêu cầu
