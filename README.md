@@ -6,7 +6,8 @@
 - **Phạm vi**: màn hình đăng nhập, 7 AC, 19 test case
 - **Kết quả**: 11 Passed, 8 Failed do 4 bug đã biết (BUG-01 → BUG-04)
 - **Công cụ**: Playwright, TypeScript, Node.js
-- **Cập nhật**: 2026-12-17
+- **Phiên bản kit**: qa-agent-kit v0.2.0, bản trước khi đưa các bài học của đồ án này về kit. Kit về sau có thể khác ở cách chạy chính thức và mẫu tài liệu; đồ án giữ nguyên phiên bản đã dùng.
+- **Cập nhật**: 2026-12-18
 
 ## Tóm tắt
 
@@ -165,3 +166,4 @@ Toolshop (Practice Software Testing) có giấy phép riêng: không được d�
 | 2026-12-15 | Tạo README của đồ án |
 | 2026-12-17 | Cập nhật kết quả lần chạy chính thức cuối, trạng thái tiêu chí kết thúc, điều kiện của nhóm `@lockout` và các AC đạt / chưa đạt |
 | 2026-12-18 | Thêm bảng so sánh bản công khai và bản chạy test, và ví dụ về các lỗi cài sẵn ngoài phạm vi trên trang chủ |
+| 2026-12-18 | Ghi phiên bản kit dùng để dựng đồ án |
