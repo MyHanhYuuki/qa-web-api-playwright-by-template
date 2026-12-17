@@ -21,6 +21,22 @@ Mục đích là kiểm tra mẫu qa-agent-kit, topic `web-api-playwright`, từ
 - **Mã nguồn**: https://github.com/testsmith-io/practice-software-testing
 - **Nơi chạy test**: bản sao Toolshop chạy bằng Docker trên máy cục bộ, UI http://127.0.0.1:4200, API http://127.0.0.1:8091. Test chỉ gửi request tới các đích trong `qa-targets.json`.
 
+Đồ án dùng hai bản Toolshop có cùng mã nguồn và cùng bộ lỗi cài sẵn:
+
+| | Bản công khai | Bản chạy test |
+|---|---|---|
+| Địa chỉ | https://with-bugs.practicesoftwaretesting.com | http://127.0.0.1:4200 (UI), http://127.0.0.1:8091 (API) |
+| Người dựng và vận hành | Tác giả Toolshop host sẵn trên Internet | Người chạy đồ án tự dựng bằng Docker từ mã nguồn gốc |
+| Phiên bản | `sprint5-with-bugs` (có thể được cập nhật mới hơn) | `sprint5-with-bugs` |
+| Vai trò trong đồ án | Để người đọc xem trực tiếp sản phẩm được test | Nơi chạy toàn bộ test và thu bằng chứng |
+
+Bản `sprint5-with-bugs` có lỗi được cài sẵn ở nhiều chỗ ngoài tính năng đăng nhập. Ví dụ trên trang chủ:
+
+- logo trên thanh menu và biểu tượng cạnh mục "Search" không hiển thị, vì hai thẻ ảnh trỏ tới file `broken.png` không tồn tại;
+- tiêu đề bộ lọc ghi "Sorth" thay cho "Sort", mục menu ghi "Contakt" thay cho "Contact".
+
+Các lỗi này nằm ngoài phạm vi của đồ án nên không được báo cáo.
+
 Lý do không chạy test trên bản công khai:
 
 1. Nhóm test khoá tài khoản seed lại cơ sở dữ liệu Toolshop.
@@ -148,3 +164,4 @@ Toolshop (Practice Software Testing) có giấy phép riêng: không được d�
 |---|---|
 | 2026-12-15 | Tạo README của đồ án |
 | 2026-12-17 | Cập nhật kết quả lần chạy chính thức cuối, trạng thái tiêu chí kết thúc, điều kiện của nhóm `@lockout` và các AC đạt / chưa đạt |
+| 2026-12-18 | Thêm bảng so sánh bản công khai và bản chạy test, và ví dụ về các lỗi cài sẵn ngoài phạm vi trên trang chủ |
