@@ -1,0 +1,133 @@
+{
+  "run_id": "run-20261217-161109",
+  "triggered_by": "orchestrator",
+  "scope": "subset:@lockout",
+  "browser": "chromium",
+  "project": "chromium",
+  "commit": "85e6a2c",
+  "code_hash": "634632cc91fd",
+  "spec_hashes": {
+    "tests/specs/toolshop-login-screen.spec.ts": "525957e42928"
+  },
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "expected_fail": 2,
+    "env_error": 0
+  },
+  "total_duration_ms": 24556,
+  "tests": [
+    {
+      "tc_id": "TC-016",
+      "title": "TC-016 customer2 sai mật khẩu và email không tồn tại cho cùng phản hồi",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 6869,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "seed",
+          "description": "2026-12-17T16:11:10.316Z docker --context default exec pst-laravel-api-1 php artisan migrate:fresh --seed --force → exit 0 (2.5 s; env: DOCKER_HOST, DOCKER_CONTEXT bỏ)"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-017",
+      "title": "TC-017 Biên khoá: 2 lần sai chưa khoá; đăng nhập đúng đặt lại bộ đếm",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 2907,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": []
+    },
+    {
+      "tc_id": "TC-018",
+      "title": "TC-018 Khoá sau đúng 3 lần sai; lần sai thứ 4 và đăng nhập đúng sau khoá; phản hồi giống email không tồn tại",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 5607,
+      "retry_count": 0,
+      "error": "Error: lần sai 3: thông báo khoá có chữ locked (MSG-04)",
+      "errors": [
+        "Error: lần sai 3: thông báo khoá có chữ locked (MSG-04)",
+        "Error: lần sai 4: thông báo khoá có chữ locked (MSG-04)",
+        "Error: đăng nhập đúng sau khoá: không vào /#/account",
+        "Error: đăng nhập đúng sau khoá: không có access_token"
+      ],
+      "error_details": [
+        "Error: lần sai 3: thông báo khoá có chữ locked (MSG-04)\n\nexpect(received).toMatch(expected)\n\nExpected pattern: /locked/i\nReceived string:  \"Invalid email or password\"\n\n  497 |         expect.soft(c2[n].message, `lần sai ${n + 1}: không có chữ locked ${CORRECT}`).not.toMatch(messageCriteria.locked);\n  498 |       }\n> 499 |       expect.soft(c2[2].message, 'lần sai 3: thông báo khoá có chữ locked (MSG-04)').toMatch(messageCriteria.locked);\n      |                                                                                      ^\n  500 |     });\n  501 |     await test.step('TVP-025: lần sai thứ 4 vẫn báo khoá', async () => {\n  502 |       c2.push(await wrongAttempt(freshLogin, users.customer2.email, shotOf('customer2 sai lần 4')));\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:499:86\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:493:5",
+        "Error: lần sai 4: thông báo khoá có chữ locked (MSG-04)\n\nexpect(received).toMatch(expected)\n\nExpected pattern: /locked/i\nReceived string:  \"Invalid email or password\"\n\n  501 |     await test.step('TVP-025: lần sai thứ 4 vẫn báo khoá', async () => {\n  502 |       c2.push(await wrongAttempt(freshLogin, users.customer2.email, shotOf('customer2 sai lần 4')));\n> 503 |       expect.soft(c2[3].message, 'lần sai 4: thông báo khoá có chữ locked (MSG-04)').toMatch(messageCriteria.locked);\n      |                                                                                      ^\n  504 |     });\n  505 |     await test.step('TVP-012: đăng nhập đúng sau khoá bị từ chối', async () => {\n  506 |       const lp = await freshLogin();\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:503:86\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:501:5",
+        "Error: đăng nhập đúng sau khoá: không vào /#/account\n\nexpect(received).not.toMatch(expected)\n\nExpected pattern: not /\\/#\\/account$/\nReceived string:      \"http://127.0.0.1:4200/#/account\"\n\n  507 |       const attempt = await lp.login(users.customer2.email, passwordOf(users.customer2));\n  508 |       await evidence.shot('Đăng nhập đúng sau khoá', { page: lp.page, note: 'Phải bị từ chối, không vào /#/account' });\n> 509 |       expect.soft(lp.page.url(), 'đăng nhập đúng sau khoá: không vào /#/account').not.toMatch(ACCOUNT_URL);\n      |                                                                                       ^\n  510 |       expect.soft(anyToken(attempt), 'đăng nhập đúng sau khoá: không có access_token').toBe(false);\n  511 |       await lp.page.context().close();\n  512 |     });\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:509:87\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:505:5",
+        "Error: đăng nhập đúng sau khoá: không có access_token\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true\n\n  508 |       await evidence.shot('Đăng nhập đúng sau khoá', { page: lp.page, note: 'Phải bị từ chối, không vào /#/account' });\n  509 |       expect.soft(lp.page.url(), 'đăng nhập đúng sau khoá: không vào /#/account').not.toMatch(ACCOUNT_URL);\n> 510 |       expect.soft(anyToken(attempt), 'đăng nhập đúng sau khoá: không có access_token').toBe(false);\n      |                                                                                        ^\n  511 |       await lp.page.context().close();\n  512 |     });\n  513 |     await test.step('TVP-024: email không tồn tại nhận phản hồi giống hệt customer2', async () => {\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:510:88\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:505:5"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "M2",
+          "description": "Thông báo lần sai 3, 4: Invalid email or password | Invalid email or password"
+        },
+        {
+          "type": "fail",
+          "description": "BUG-01: không khoá sau 3 lần sai, đăng nhập đúng sau đó vẫn vào được"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-019",
+      "title": "TC-019 Bấm Login hai lần nhanh khi sai mật khẩu: mỗi request tới server tính 1 lần",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 8516,
+      "retry_count": 0,
+      "error": "Error: request sai thứ 3 (tính cả N request bấm đúp): thông báo khoá có chữ locked (MSG-04)",
+      "errors": [
+        "Error: request sai thứ 3 (tính cả N request bấm đúp): thông báo khoá có chữ locked (MSG-04)"
+      ],
+      "error_details": [
+        "Error: request sai thứ 3 (tính cả N request bấm đúp): thông báo khoá có chữ locked (MSG-04)\n\nexpect(locator).toHaveText(expected) failed\n\nLocator: getByTestId('login-error')\nExpected pattern: /locked/i\nReceived string:  \"Invalid email or password\"\nTimeout: 5000ms"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "seed",
+          "description": "2026-12-17T16:11:25.690Z docker --context default exec pst-laravel-api-1 php artisan migrate:fresh --seed --force → exit 0 (2.4 s; env: DOCKER_HOST, DOCKER_CONTEXT bỏ)"
+        },
+        {
+          "type": "quan sát",
+          "description": "TC-019: bấm đúp gửi N = 2 POST /users/login"
+        },
+        {
+          "type": "quan sát",
+          "description": "TC-019: request sai thứ 3 trả 401 {\"error\":\"Unauthorized\"}"
+        },
+        {
+          "type": "fail",
+          "description": "BUG-01: không khoá ở request sai thứ 3"
+        }
+      ]
+    }
+  ]
+}

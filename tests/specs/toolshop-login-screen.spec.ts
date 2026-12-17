@@ -4,10 +4,12 @@ import { messages, messageCriteria, isLatinScript } from '../data/messages';
 import { CORRECT, gateThenFail } from '../utils/known-bug';
 import { getMe } from '../utils/toolshop-api';
 import { lockoutBlockReason, seedLockoutData } from '../utils/seed';
-import type { LoginAttempt, LoginPage } from '../pages/LoginPage';
+import { LoginPage, type LoginAttempt } from '../pages/LoginPage';
+import { AccountPage } from '../pages/AccountPage';
+import { accountRoutes } from '../data/routes';
 
 /*
- * Feature toolshop-login-screen (qa-runs/toolshop-login-screen/test-cases.csv). TC-005 is still `draft`: not written.
+ * Feature toolshop-login-screen (qa-runs/toolshop-login-screen/test-cases.csv).
  * Runs: normal group  `--grep-invert @lockout`; then the @lockout group alone `--grep @lockout --workers=1`
  * (customer2 only, seed by the run itself: Q21, Q22).
  */
@@ -174,6 +176,30 @@ test.describe('Đăng nhập Toolshop: nhóm thường', () => {
       const me = await getMe(request, again.exchanges[0].accessToken ?? '');
       expect(me.status, 'GET /users/me bằng token mới trả 200').toBe(200);
       expect(me.email).toBe(users.customer.email);
+    });
+
+    test('TC-005 Kiểm soát truy cập: chưa đăng nhập mở trang tài khoản và trang con thì về trang đăng nhập', { tag: ['@AC-1', '@security'] }, async ({ newContext, evidence }) => {
+      test.setTimeout(90_000); // 6 sessions × ~3 s + up to 6 × 4 soft checks × 2 s, +30 %
+      // Step 1 then step 2 (TD-08): each path in its own new, logged-out session (empty storage), full page load
+      for (const path of [accountRoutes.home, ...accountRoutes.subPages]) {
+        await test.step(`Mở thẳng ${path}`, async () => {
+          const page = await (await newContext()).newPage();
+          const lp = new LoginPage(page);
+          const ap = new AccountPage(page);
+          await page.goto(path);
+          await expect.soft(page, `${path}: URL chuyển về /#/auth/login`).toHaveURL(LOGIN_URL);
+          await expect.soft(lp.submitButton, `${path}: form đăng nhập hiện (login-submit)`).toBeVisible();
+          await expect.soft(lp.emailInput, `${path}: form đăng nhập hiện (email)`).toBeVisible();
+          await expect.soft(lp.passwordInput, `${path}: form đăng nhập hiện (password)`).toBeVisible();
+          // No account content: account heading, any page title of the account area, invoice detail, user menu
+          await expect.soft(ap.heading, `${path}: không hiện tiêu đề My account`).toBeHidden();
+          await expect.soft(page.getByTestId('page-title'), `${path}: không hiện tiêu đề trang (page-title)`).toBeHidden();
+          await expect.soft(page.getByText(accountRoutes.invoiceDetailHeading, { exact: true }), `${path}: không hiện chi tiết hoá đơn`).toBeHidden();
+          await expect.soft(ap.userMenu, `${path}: không hiện menu người dùng`).toBeHidden();
+          await evidence.shot(`Mở thẳng ${path}`, { page, highlight: lp.submitButton, note: 'Phải ở trang đăng nhập, không hiện nội dung tài khoản' });
+          await page.context().close();
+        });
+      }
     });
 
     test('TC-006 Kiểm soát truy cập: token giả trong sessionStorage (khoá auth-token) không vào được trang tài khoản', { tag: ['@AC-1', '@security', '@BUG-04'] }, async ({ page, request, loginPage, accountPage, evidence }) => {

@@ -28,18 +28,27 @@ Yêu cầu cho màn hình đăng nhập Toolshop, gộp user story Login và tic
 - **AC-7**: Mọi thông báo lỗi của màn hình đăng nhập bằng tiếng Anh.
 
 ## Tài khoản test
-- tài khoản customer: khách; mật khẩu đọc từ biến môi trường `TOOLSHOP_CUSTOMER_PASSWORD`.
-- tài khoản customer2: khách, chỉ dùng cho test khoá (HITL #0 Q5); cùng biến mật khẩu.
+- Tài khoản customer: khách; mật khẩu đọc từ biến môi trường `TOOLSHOP_CUSTOMER_PASSWORD`.
+- Tài khoản customer2: khách, chỉ dùng cho test khoá tài khoản (quyết định ở câu hỏi Q5, HITL #0); cùng biến mật khẩu.
 
-## Chưa rõ (ticket chưa nói)
-- AC-2 đến AC-4: chữ chính xác của thông báo (dùng cho `messages.ts`): đã trả lời ở `q-and-a.md` Q12.
-- AC-5: nội dung thông báo khoá; khoá tạm hay vĩnh viễn; cách mở khoá; sau khi khoá, đăng nhập đúng mật khẩu thì sao; bộ đếm có reset khi đăng nhập đúng xen giữa không: đã trả lời ở `q-and-a.md` Q10, Q11.
-- AC-6: thông báo khi sai mật khẩu của email có thật và email không tồn tại có giống nhau không: đã trả lời ở `q-and-a.md` Q13, Q18.
-- Có "quên mật khẩu", "nhớ đăng nhập" không: quên mật khẩu ngoài phạm vi (`q-and-a.md` Q16); đường dẫn trang đăng nhập đã biết (O-01).
+## Điểm ticket chưa nói rõ
+Các điểm dưới đây đã có câu trả lời trong `q-and-a.md`.
+
+- AC-2 đến AC-4, chữ chính xác của thông báo (dùng cho `tests/data/messages.ts`): Q12.
+- AC-5, nội dung thông báo khoá; khoá tạm hay vĩnh viễn; cách mở khoá; đăng nhập đúng mật khẩu sau khi khoá; bộ đếm có reset khi đăng nhập đúng xen giữa hay không: Q10, Q11.
+- AC-6, thông báo khi sai mật khẩu của email có thật và của email không tồn tại có giống nhau hay không: Q13, Q18.
+- "Quên mật khẩu" và "nhớ đăng nhập": quên mật khẩu ngoài phạm vi (Q16); đường dẫn trang đăng nhập đã biết (quan sát O-01).
 
 ## Ngoài phạm vi
-- Đăng ký (RN-01), thanh toán, hiệu năng, bảo mật chuyên sâu.
+- Đăng ký (ghi chú RN-01 của người yêu cầu), thanh toán, hiệu năng, bảo mật chuyên sâu.
 
 ## Ghi chú
-- Ticket thật (us-login.md, LOGIN-12 do người dùng đưa). AC-7 đến từ RN-02 của người yêu cầu, không phải ticket.
-- Kế hoạch cũ ghi khoá sau 5 lần: đã loại ở HITL #0 Q1 (chọn 3).
+- Yêu cầu gộp từ hai tài liệu thật do người yêu cầu cung cấp (không phải ticket mô phỏng): `docs/input/us-login.md` và `docs/input/ticket-LOGIN-12.md`.
+- AC-7 đến từ ghi chú RN-02 của người yêu cầu (thông báo lỗi bằng tiếng Anh), không đến từ ticket.
+- Kế hoạch test cũ ghi khoá sau 5 lần; HITL #0 chọn 3 lần theo ticket LOGIN-12 (Q1).
+
+## Lịch sử thay đổi
+
+| Ngày | Thay đổi |
+|---|---|
+| 2026-12-17 | Bản gộp user story Login và ticket LOGIN-12 với 7 AC, các điểm chưa rõ và ghi chú nguồn của AC-7 |

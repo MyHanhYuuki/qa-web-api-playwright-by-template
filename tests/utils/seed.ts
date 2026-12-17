@@ -7,7 +7,7 @@ import { apiBaseUrl } from './toolshop-api';
  * Data reset of the local Toolshop for the @lockout group only (Q21, Q22, intake.md "Chốt HITL #0 (bổ sung 2)").
  * The command is fixed: no part of it comes from data or the environment. It runs without a shell.
  */
-const SEED_ARGS = ['exec', 'pst-laravel-api-1', 'php', 'artisan', 'migrate:fresh', '--seed', '--force'] as const;
+const SEED_ARGS = ['--context', 'default', 'exec', 'pst-laravel-api-1', 'php', 'artisan', 'migrate:fresh', '--seed', '--force'] as const;
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
 const LOCKOUT_TAG = '@lockout';
 /**

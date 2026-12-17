@@ -2,11 +2,22 @@
 
 Dữ liệu và thông báo dùng cho 19 test case của màn hình đăng nhập; không có mật khẩu thật, mật khẩu đọc từ biến môi trường.
 
-- **Nguồn tài khoản**: `tests/data/users.ts` (tên, vai, tên biến mật khẩu); mật khẩu từ `TOOLSHOP_CUSTOMER_PASSWORD` (PW-06).
-- **Nguồn thông báo**: `tests/data/messages.ts` (bổ sung MSG-02 → MSG-04 ở bước 3).
-- **Trạng thái dữ liệu**: seed lại theo thứ tự: seed, TC-016, TC-017, TC-018, seed, TC-019 (Q21); lệnh seed do lần chạy tự thực hiện theo điều kiện ở Q22.
-- **Nhóm `@lockout`**: chạy riêng, 1 worker, không song song, `retries: 0`, không dùng chế độ `serial`, sau khi nhóm thường xong.
-- **Đưa bộ đếm về 0**: TC-016, 017, 018 mở đầu bằng đăng nhập đúng TD-02 để đưa bộ đếm về 0 (Q11); bị từ chối thì báo lỗi môi trường "cần seed", không tính bug.
+- **Mã dữ liệu**: TD-01 → TD-13, MSG-01 → MSG-04
+- **Thông tin đăng nhập**: tên tài khoản ở `tests/data/users.ts`; mật khẩu chỉ đọc từ biến môi trường `TOOLSHOP_CUSTOMER_PASSWORD`
+- **Thông báo**: `tests/data/messages.ts`
+- **Expected**: theo câu trả lời Q10, Q12, Q20 (HITL #1, HITL #2)
+- **Liên quan**: `test-cases.csv` · `q-and-a.md`
+
+## Quy ước
+
+- Mật khẩu không ghi trong mã hay tài liệu; dữ liệu test tập trung ở `tests/data/` (luật PW-06 của kit).
+- `<runId>`: mã của lần chạy, thêm vào dữ liệu sinh ra để mỗi lần chạy và mỗi TC dùng giá trị riêng.
+
+## Trạng thái dữ liệu và nhóm `@lockout`
+
+- **Thứ tự seed lại** (Q21): seed, TC-016, TC-017, TC-018, seed, TC-019. Lần chạy tự chạy lệnh seed theo điều kiện ở Q22.
+- **Nhóm `@lockout`**: chạy riêng sau khi nhóm thường xong, 1 worker, không song song, `retries: 0`, không dùng chế độ `serial`.
+- **Đưa bộ đếm về 0**: TC-016, TC-017, TC-018 mở đầu bằng một lần đăng nhập đúng với TD-02 (Q11). Nếu lần đăng nhập này bị từ chối, test báo lỗi môi trường "cần seed", không tính bug.
 
 ## Dữ liệu
 | ID | Tên | Dữ liệu | Dùng cho |
@@ -17,8 +28,8 @@ Dữ liệu và thông báo dùng cho 19 test case của màn hình đăng nhậ
 | TD-04 | Email không tồn tại (AC-4) | `qa-ac4-<runId>@example.com` | TC-014 |
 | TD-05 | Email sai định dạng thiếu @ | `abc<runId>` (gốc `abc` đã thử ở O-08) | TC-012 |
 | TD-06 | Biến thể email sai định dạng | `user<runId>@` (thiếu tên miền); `us er<runId>@example.com` (khoảng trắng); `user<runId>@@example.com` (hai dấu @) | TC-013 |
-| TD-07 | Token giả | `fake-token-qa` ghi vào khoá token `auth-token` của sessionStorage (nơi UI giữ token, đọc ở bước 3; ghi thêm localStorage) | TC-006 |
-| TD-08 | Trang con của tài khoản | danh sách đường dẫn đọc từ menu / route của `/#/account` ở bước 3, ghi vào `tests/data/`; có ít nhất 1 đường dẫn có tham số URL | TC-005 |
+| TD-07 | Token giả | `fake-token-qa` ghi vào khoá token `auth-token` của sessionStorage (nơi UI giữ token, quan sát trên hệ thống); test ghi thêm vào localStorage | TC-006 |
+| TD-08 | Trang con của tài khoản | 5 đường dẫn ở bảng "TD-08: trang con của tài khoản" bên dưới; `accountRoutes.subPages` trong `tests/data/routes.ts` | TC-005 |
 | TD-09 | Email không tồn tại (AC-6) | `qa-ac6-<runId>@example.com` | TC-016 |
 | TD-10 | Email không tồn tại (AC-5 × AC-6) | `qa-lock-<runId>@example.com` | TC-018 |
 | TD-11 | Email hợp lệ, mật khẩu trống (AC-2) | `qa-required-<runId>@example.com` | TC-011 |
@@ -28,6 +39,22 @@ Dữ liệu và thông báo dùng cho 19 test case của màn hình đăng nhậ
 Quy ước:
 - Mỗi email không tồn tại dùng cho đúng một TC, kèm `<runId>` của lần chạy: theo Q18, từ lần sai thứ 3 email không tồn tại phải nhận cùng phản hồi khoá như email có thật, nên dùng chung một email giữa các TC hay giữa các lần chạy sẽ làm sai kết quả.
 - Biến thể của TC-008 tạo từ TD-01 lúc chạy (viết hoa toàn bộ email; thêm khoảng trắng đầu cuối), không ghi email ra file.
+
+## TD-08: trang con của tài khoản
+Các đường dẫn được đọc từ menu người dùng và route của `/#/account` trên Toolshop cục bộ, trong phiên đăng nhập bằng TD-01.
+
+TC-005 gồm hai bước:
+
+1. Mở `/#/account` (`accountRoutes.home`).
+2. Mở lần lượt các đường dẫn dưới đây.
+
+| Đường dẫn | Trang | Tham số URL |
+|---|---|---|
+| `/#/account/favorites` | Sản phẩm yêu thích | Không |
+| `/#/account/profile` | Hồ sơ | Không |
+| `/#/account/invoices` | Danh sách hoá đơn | Không |
+| `/#/account/messages` | Tin nhắn | Không |
+| `/#/account/invoices/7` | Chi tiết hoá đơn, tiêu đề `General Information` | `:id` = 7, hoá đơn của customer đã seed (customer có hoá đơn 7, 6, 5, 4, 2) |
 
 ## Thông báo nguyên văn
 | ID | Nội dung |
@@ -42,8 +69,8 @@ Quy ước:
 - Dấu câu in được được chấp nhận, kể cả dấu nháy cong, ngoặc kép cong, gạch dài, dấu ba chấm.
 - Câu chưa có trong MSG-xx: người đọc xác nhận là câu tiếng Anh (M2).
 
-## Chờ bước 3: locator và giá trị đã đọc
-Đọc trên Toolshop cục bộ ở bước 3 (script-gen), trừ dòng ghi "giả định".
+## Locator và giá trị đọc trên hệ thống
+Các giá trị dưới đây đọc trên Toolshop cục bộ khi viết code test, trừ dòng ghi "Giả định".
 
 | Mục | Giá trị | Nguồn |
 |---|---|---|
@@ -53,6 +80,18 @@ Quy ước:
 | Nơi lưu token | sessionStorage, khoá `auth-token` (không phải localStorage) | Quan sát sau một lần đăng nhập thật; `LoginPage.TOKEN_KEY` |
 | Lỗi gắn ô `email-error`, `password-error` | Giả định, chưa thấy: bản này không hiện lỗi theo ô (BUG-02, BUG-03); đặt theo cách đặt tên `<ô>-error` của `login-error` đã thấy. Thông báo lỗi khi test fail kèm mọi `[data-test$="-error"]` để chẩn đoán (không là oracle) | `LoginPage.emailError`, `passwordError`, `anyError` |
 
-## Ngân sách request (PW-24)
-- **Ước lượng**: khoảng 65 request mỗi lần mở một phiên trình duyệt mới (trang, tài nguyên, API khởi động). Lần chạy chính thức (nhóm thường + nhóm `@lockout`) mở khoảng 45 phiên: khoảng 2.900 → 3.000 request, cộng `GET /users/me`, `GET /status`; trong đó khoảng 45 `POST /users/login`. Biên sai số khoảng ±20 %; executor đo lại ở lần chạy đầu (LPW-14).
-- **Ngân sách**: lần chạy chính thức trên Toolshop cục bộ không giới hạn; 300 request chỉ áp dụng cho mỗi phiên khám phá (`Chốt HITL #0 (bổ sung 3)`, intake.md).
+## Ngân sách request
+Mục này theo luật PW-24 của kit: ước lượng số request và ghi ngân sách trước khi chạy.
+
+- **Ước lượng**:
+  - Khoảng 65 request mỗi lần mở một phiên trình duyệt mới (trang, tài nguyên, API khởi động).
+  - Lần chạy chính thức (nhóm thường + nhóm `@lockout`) mở khoảng 45 phiên: khoảng 2.900 → 3.000 request, cộng `GET /users/me`, `GET /status`; trong đó khoảng 45 `POST /users/login`.
+  - Biên sai số khoảng ±20 %. Theo bài học LPW-14 của kit (ước lượng thường thấp hơn thực tế), executor đo lại ở lần chạy đầu.
+- **Ngân sách**: lần chạy chính thức trên Toolshop cục bộ không giới hạn; 300 request chỉ áp dụng cho mỗi phiên khám phá (`Chốt HITL #0 (bổ sung 3)`, `intake.md`).
+
+## Lịch sử thay đổi
+
+| Ngày | Thay đổi |
+|---|---|
+| 2026-12-16 → 2026-12-17 | Tạo danh mục ở bước thiết kế test; bổ sung MSG-02 → MSG-04, các giá trị đọc trên hệ thống khi viết code test và bảng TD-08 (trang con của tài khoản) cho TC-005 |
+| 2026-12-17 | Viết lại cho dễ đọc. Đổi tên mục: "Chờ bước 3: locator và giá trị đã đọc" thành "Locator và giá trị đọc trên hệ thống"; "Ngân sách request (PW-24)" thành "Ngân sách request". Các nhãn dài ở đầu file chuyển xuống mục "Quy ước" và "Trạng thái dữ liệu và nhóm `@lockout`" |

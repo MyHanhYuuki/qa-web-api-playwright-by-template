@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /** Account page `/#/account` and the user menu of the top bar (locators read on the live site, step 3). */
 export class AccountPage {
@@ -23,9 +23,18 @@ export class AccountPage {
     await this.page.goto('/#/account');
   }
 
-  /** Signs out through the user menu and waits for the login form (target page, PW-03). */
+  /**
+   * Signs out through the user menu and waits for the login form (target page, PW-03).
+   * The menu is rendered only after the app has loaded the user's data, which can lag behind the account heading
+   * when many sessions log in at once. Signing out is a step, not an oracle, so the method waits (bounded) for the
+   * menu and re-opens it until the sign-out item shows; a menu that never shows still fails with a clear message.
+   */
   async signOut() {
-    await this.userMenu.click();
+    await expect(this.userMenu, 'menu người dùng hiện sau khi tải xong dữ liệu người dùng').toBeVisible({ timeout: 15_000 });
+    await expect(async () => {
+      await this.userMenu.click();
+      await expect(this.signOutItem).toBeVisible({ timeout: 2_000 });
+    }, 'mở menu người dùng thấy mục Sign out').toPass({ timeout: 15_000 });
     await this.signOutItem.click();
     await this.loginSubmit.waitFor();
   }

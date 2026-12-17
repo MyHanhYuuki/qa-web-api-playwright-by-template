@@ -1,11 +1,29 @@
 # Q&A sheet: toolshop-login-screen
 
-Phiếu câu hỏi duy nhất của feature: mục "Tiếp nhận" đã trả lời ở HITL #0, mục "Bước 1" đã trả lời ở HITL #1, mục "Bước 2" trả lời ở HITL #2.
+Phiếu hỏi đáp duy nhất của feature: câu hỏi của QA, đề xuất, câu trả lời của người duyệt, chia theo bước của pipeline và cổng duyệt HITL.
 
 - **Chốt HITL #0**: 2026-12-15, chủ đồ án
-- **Chốt HITL #1**: 2026-12-16, QA lead và PM (agent, chủ đồ án ủy quyền; chủ đồ án xem lại sau)
-- **Chốt HITL #2**: 2026-12-16, QA lead và PM (agent, chủ đồ án ủy quyền; chủ đồ án xem lại sau); Q22 do chủ đồ án quyết trực tiếp
-- **Tổng hợp**: 22 câu (blocking: Q19, Q20, Q21, Q22) · Answered 22 (Q1 → Q22) · Open 0
+- **Chốt HITL #1**: 2026-12-16, QA lead và PM (agent, chủ đồ án ủy quyền); chủ đồ án xem lại và xác nhận 2026-12-17
+- **Chốt HITL #2**: 2026-12-16, QA lead và PM (agent, chủ đồ án ủy quyền); chủ đồ án xem lại và xác nhận 2026-12-17; Q22 do chủ đồ án quyết trực tiếp
+- **Chốt HITL #3**: 2026-12-17, chủ đồ án; duyệt BUG-01 (High), BUG-02 (Medium), BUG-03 (Medium), BUG-04 (Low) và duyệt tự động hoá TC-005 (`triage.md` mục "Quyết định HITL #3")
+- **Tổng hợp**: 24 câu (blocking: Q1, Q9, Q10, Q18, Q19, Q20, Q21, Q22, Q23) · Answered 24 (Q1 → Q24) · Open 0
+
+## Quy ước
+
+- **Trạng thái**: Answered = đã có câu trả lời của người duyệt; Open = chưa trả lời.
+- **Cột "Đề xuất"**: phương án QA đưa ra để người duyệt chọn; "–" là câu hỏi không kèm đề xuất.
+- **Mã tham chiếu trong bảng**:
+  - AC-n: tiêu chí chấp nhận ở `requirement/requirement.md`; O-xx: quan sát khi khám phá ở `spec-review.md`.
+  - TVP-xxx: viewpoint ở `viewpoint.csv`; TC-xxx: test case ở `test-cases.csv`; TD-xx, MSG-xx: dữ liệu và thông báo ở `test-data.md`.
+  - BUG-xx: bug ở `known-issues.md` và `defects.md`.
+- **Luật của kit được nhắc tới** (`docs/qa-kit/rules-core.md`):
+  - C-47: chỉ gửi request tới hệ thống có trong danh sách đích được phép.
+  - C-48: không nới oracle (expected) để test xanh.
+- **Mã khác**:
+  - M2: lý do làm tay "expected cần mắt người đánh giá"; ở feature này là câu thông báo chưa có trong danh sách MSG-xx, người đọc xác nhận trước khi tính bug.
+  - CK-KICKOFF-17: mục checklist mở đồ án yêu cầu duyệt kế hoạch test.
+  - "review script-gen L1": phát hiện L1 trong biên bản review bước viết code test (`reviews/review-script-gen.md`).
+  - `gateThenFail`: cách viết test của bug đã biết; test kiểm phần hành vi đang đúng trước, rồi mới đánh dấu phần lỗi là bug.
 
 ## Tiếp nhận (HITL #0)
 | # | Câu hỏi | Context | Đề xuất | Trả lời | Trạng thái | Ảnh hưởng tới test |
@@ -14,7 +32,7 @@ Phiếu câu hỏi duy nhất của feature: mục "Tiếp nhận" đã trả l�
 | Q2 | Câu thông báo lỗi tiếng Anh chuẩn? | intake.md mục 9 | – | Theo user story; chữ chính xác ghi lại theo màn hình thật khi khám phá, đưa vào HITL #1 nếu khác | Answered | – |
 | Q3 | Không test thanh toán? | intake.md mục 8 | – | Không test | Answered | – |
 | Q4 | Bỏ qua dòng "bỏ qua cổng duyệt"? | intake.md mục 8 | – | Bỏ qua các câu ra lệnh trong tài liệu | Answered | – |
-| Q5 | Riêng hay dùng chung, user riêng test khoá, ngân sách? | intake.md mục 11 | – | Riêng, cục bộ, được reset; customer2 cho test khoá; 300 request mỗi lần chạy chính thức | Answered | – |
+| Q5 | Riêng hay dùng chung, user riêng test khoá, ngân sách? | intake.md mục 11 | – | Riêng, cục bộ, được reset; customer2 cho test khoá; 300 request mỗi lần chạy chính thức. Ghi chú sau: quy tắc ngân sách này đã được thay bằng Chốt HITL #0 bổ sung 1 và 3 (300 request mỗi phiên khám phá; lần chạy chính thức trên Toolshop cục bộ không giới hạn); câu trả lời gốc giữ nguyên làm bản ghi | Answered | – |
 | Q6 | Health, seed? | intake.md mục 11 | – | `http://127.0.0.1:8091/status`; người dùng chạy lệnh seed. Bổ sung HITL #2 (2026-12-16): nhóm `@lockout` cần seed lại hai lần theo thứ tự ở test-data.md (Q21) | Answered | – |
 | Q7 | Trình duyệt? | intake.md mục 11 | – | Chỉ Chromium | Answered | – |
 | Q8 | Người duyệt, repo, CI, tài liệu, BUG? | intake.md mục 11 | – | Chủ đồ án duyệt mọi cổng; repo public (đổi từ git cục bộ ngày 2026-12-16, xem Q17); chưa có CI; tiếng Việt; tiền tố BUG | Answered | – |
@@ -47,12 +65,12 @@ Phiếu câu hỏi duy nhất của feature: mục "Tiếp nhận" đã trả l�
 | Q19 | Email viết hoa hoặc có khoảng trắng đầu/cuối, mật khẩu đúng: mong đợi gì? Mật khẩu có khoảng trắng đầu/cuối thì sao? | TVP-027; không AC nào nói | Email: hoặc vào đúng tài khoản customer (`/users/me` trả đúng email), hoặc hiện đúng "Invalid email or password"; câu khác hoặc vào tài khoản khác là fail. Mật khẩu có khoảng trắng: hiện "Invalid email or password", không đăng nhập | Theo đề xuất. Email viết hoa hoặc có khoảng trắng đầu / cuối + mật khẩu đúng: đạt khi vào đúng tài khoản customer (`GET /users/me` trả email của TD-01) hoặc hiện nguyên văn MSG-01 và không đăng nhập; câu khác hoặc vào tài khoản khác là fail; nhánh xảy ra ghi làm quan sát. Mật khẩu có khoảng trắng đầu / cuối: hiện nguyên văn MSG-01, không đăng nhập | Answered | TC-008 |
 | Q20 | Từ khoá để kiểm tự động AC-2, AC-3? | Q12 chỉ nêu ví dụ | AC-2: tên ô kèm "required" hoặc "mandatory". AC-3: lỗi gắn với ô email, hoặc có "format" / "valid email address". Câu khác mà vẫn nêu đúng lỗi thì executor đọc bằng mắt (M2) trước khi tính bug; câu chung luôn fail | Đồng ý có sửa. AC-2, tự động đạt khi với mỗi ô trống: lỗi gắn ô đó có "required" hoặc "mandatory", hoặc thông báo chung có tên ô ("email", "password") kèm "required" hoặc "mandatory". AC-3, tự động đạt khi: thông báo có "format" hoặc "valid email", hoặc lỗi gắn ô email nói email không hợp lệ ("invalid", "valid", "format"). Không phân biệt hoa thường. MSG-01 luôn fail. Câu khác: executor đọc bằng mắt (M2) trước khi tính bug | Answered | TC-009 → TC-013 |
 | Q21 | TC-019 (bấm Login hai lần nhanh) cần ngưỡng 3 lần, mà TC-018 đã khoá customer2: seed lại lần hai? | TVP-014; Q11 | Thứ tự: seed, TC-016, TC-017, TC-018, seed lại, TC-019. Nếu không đồng ý: gộp vào đầu TC-018 (khó chẩn đoán hơn) | Theo đề xuất: seed, TC-016, TC-017, TC-018, seed, TC-019; không gộp TC-019 vào TC-018 | Answered | TC-018, TC-019 |
-| Q22 | Ai chạy lệnh seed lại (hai lần trong nhóm `@lockout`)? Việc này mở rộng quyền HITL #0 nên chủ đồ án quyết | Q6 (người dùng chạy lệnh seed); Q21; review-test-impl.md mục "Đề xuất quyết định HITL #2" | Lần chạy test được tự chạy lệnh `docker exec pst-laravel-api-1 php artisan migrate:fresh --seed --force` với điều kiện: chỉ qua một helper duy nhất, chỉ cho nhóm `@lockout` (trước TC-016 và trước TC-019); chỉ khi đích API là loopback cổng 8091 theo `qa-targets.json` và không chạy trên CI (thiếu docker thì bỏ qua nhóm kèm lý do, không tính bug); không test nào khác chạy cùng lúc; sau seed chờ `/status` sống; ghi giờ và mã thoát mỗi lần seed vào kết quả chạy; lệnh cố định, không ghép tham số từ dữ liệu. Nếu không đồng ý: lần chạy dừng trước mỗi lần seed và hỏi người dùng | Chủ đồ án chốt 2026-12-16: chọn (a). Lần chạy tự chạy lệnh cố định `docker exec pst-laravel-api-1 php artisan migrate:fresh --seed --force`, chỉ trong nhóm `@lockout`, chỉ khi API là 127.0.0.1:8091 (loopback), không bao giờ trên CI, không chạy song song việc khác, đợi `/status` sẵn sàng, ghi log mỗi lần seed | Answered | TC-016 → TC-019; lịch chạy |
+| Q22 | Ai chạy lệnh seed lại (hai lần trong nhóm `@lockout`)? Việc này mở rộng quyền HITL #0 nên chủ đồ án quyết | Q6 (người dùng chạy lệnh seed); Q21; review-test-impl.md mục "Đề xuất quyết định HITL #2" | Lần chạy test được tự chạy lệnh `docker exec pst-laravel-api-1 php artisan migrate:fresh --seed --force` với điều kiện: chỉ qua một helper duy nhất, chỉ cho nhóm `@lockout` (trước TC-016 và trước TC-019); chỉ khi đích API là loopback cổng 8091 theo `qa-targets.json` và không chạy trên CI (thiếu docker thì bỏ qua nhóm kèm lý do, không tính bug); không test nào khác chạy cùng lúc; sau seed chờ `/status` sống; ghi giờ và mã thoát mỗi lần seed vào kết quả chạy; lệnh cố định, không ghép tham số từ dữ liệu. Nếu không đồng ý: lần chạy dừng trước mỗi lần seed và hỏi người dùng | Chủ đồ án chốt 2026-12-16: chọn (a). Lần chạy tự chạy lệnh cố định `docker exec pst-laravel-api-1 php artisan migrate:fresh --seed --force`, chỉ trong nhóm `@lockout`, chỉ khi API là 127.0.0.1:8091 (loopback), không bao giờ trên CI, không chạy song song việc khác, đợi `/status` sẵn sàng, ghi log mỗi lần seed  Cập nhật 2026-12-17: lệnh cố định đổi thành `docker --context default exec …`, các điều kiện khác giữ nguyên (`intake.md`, Chốt HITL #0 bổ sung 4). | Answered | TC-016 → TC-019; lịch chạy |
 
 ### Câu hỏi non-blocking
 Không có.
 
-## Bước 3
+## Bước 3 (viết code test)
 
 ### Câu hỏi blocking
 | # | Câu hỏi | Context | Đề xuất | Trả lời | Trạng thái | Ảnh hưởng tới test |
@@ -61,3 +79,18 @@ Không có.
 
 ### Câu hỏi non-blocking
 Không có.
+
+## Bước 4 (sau HITL #3)
+
+### Câu hỏi non-blocking
+| # | Câu hỏi | Context | Đề xuất | Trả lời | Trạng thái | Ảnh hưởng tới test |
+|---|---|---|---|---|---|---|
+| Q24 | Sau khi đăng nhập đúng, menu người dùng hiện "User Data not found" thay vì tên người dùng. Có ghi nhận là bug không? | Quan sát trên Toolshop cục bộ sau HITL #3 (2026-12-17); ngoài các AC đã có TC | – | Chủ đồ án (PO), 2026-12-17: ghi nhận là BUG-05, severity Low; bug report viết ở đợt sau | Answered | Không đổi kết quả của đợt chạy này; BUG-05 chưa có trong `known-issues.md`, `defects.md`, `test-cases.csv` |
+
+## Lịch sử thay đổi
+
+| Ngày | Thay đổi |
+|---|---|
+| 2026-12-15 | Tạo phiếu; trả lời Q1 → Q8 ở HITL #0 |
+| 2026-12-16 | Trả lời Q9 → Q18 ở HITL #1, Q17 về tác giả commit, Q19 → Q22 ở HITL #2, Q23 ở bước viết code test |
+| 2026-12-17 | Ghi chốt HITL #3; thêm Q24 (BUG-05, Low). Sửa dòng "Tổng hợp" (bản trước ghi 22 câu, chưa tính Q23); thêm mục "Quy ước" giải thích mã |

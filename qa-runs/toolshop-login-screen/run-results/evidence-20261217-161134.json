@@ -1,0 +1,364 @@
+{
+  "run_id": "evidence-20261217-161134",
+  "triggered_by": "evidence",
+  "scope": "full",
+  "browser": "chromium",
+  "project": "chromium",
+  "commit": "85e6a2c",
+  "code_hash": "634632cc91fd",
+  "spec_hashes": {
+    "tests/specs/toolshop-login-screen.spec.ts": "525957e42928"
+  },
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "expected_fail": 6,
+    "env_error": 0
+  },
+  "total_duration_ms": 18558,
+  "tests": [
+    {
+      "tc_id": "TC-001",
+      "title": "TC-001 Happy path: customer đăng nhập bằng email và mật khẩu hợp lệ",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 4707,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": []
+    },
+    {
+      "tc_id": "TC-002",
+      "title": "TC-002 Thao tác gửi: đăng nhập bằng phím Enter, rồi Back và gửi lại form",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 5459,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "quan sát",
+          "description": "TC-002 bước 3: sau Back form đăng nhập hiện (http://127.0.0.1:4200/#/auth/login)"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-003",
+      "title": "TC-003 Giữ phiên: tải lại trang và Back về trang đăng nhập không làm mất phiên",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 7250,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "quan sát",
+          "description": "TC-003 bước 3: sau Back form đăng nhập hiện (http://127.0.0.1:4200/#/auth/login)"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-004",
+      "title": "TC-004 Đăng xuất rồi Back hoặc mở /#/account thì về trang đăng nhập; đăng nhập lại được",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 9492,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": []
+    },
+    {
+      "tc_id": "TC-005",
+      "title": "TC-005 Kiểm soát truy cập: chưa đăng nhập mở trang tài khoản và trang con thì về trang đăng nhập",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 15641,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": []
+    },
+    {
+      "tc_id": "TC-006",
+      "title": "TC-006 Kiểm soát truy cập: token giả trong sessionStorage (khoá auth-token) không vào được trang tài khoản",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 17410,
+      "retry_count": 0,
+      "error": "Error: bước 3: URL chuyển về /#/auth/login",
+      "errors": [
+        "Error: bước 3: URL chuyển về /#/auth/login",
+        "Error: bước 3: form đăng nhập hiện"
+      ],
+      "error_details": [
+        "Error: bước 3: URL chuyển về /#/auth/login\n\nexpect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/#\\/auth\\/login$/\nReceived string:  \"http://127.0.0.1:4200/#/\"\nTimeout: 5000ms",
+        "Error: bước 3: form đăng nhập hiện\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByTestId('login-submit')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "fail",
+          "description": "BUG-04: token giả mở /#/account thì về trang chủ /#/, không về trang đăng nhập như khi không có token"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-007",
+      "title": "TC-007 Ô mật khẩu che ký tự, nút mắt hiện / ẩn mật khẩu",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 4693,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": []
+    },
+    {
+      "tc_id": "TC-008",
+      "title": "TC-008 Đoán lỗi dữ liệu: email hoa / thường, khoảng trắng đầu cuối ở email và mật khẩu",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 15927,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "quan sát",
+          "description": "TC-008 biến thể a: nhánh vào tài khoản"
+        },
+        {
+          "type": "quan sát",
+          "description": "TC-008 biến thể b: nhánh MSG-01"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-009",
+      "title": "TC-009 Bấm Login khi cả email và mật khẩu trống",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 4911,
+      "retry_count": 0,
+      "error": "Error: ô email trống phải báo bắt buộc (MSG-02); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}",
+      "errors": [
+        "Error: ô email trống phải báo bắt buộc (MSG-02); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}",
+        "Error: ô password trống phải báo bắt buộc (MSG-02); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}",
+        "Error: MSG-01 không đạt AC-2 (Q12)"
+      ],
+      "error_details": [
+        "Error: ô email trống phải báo bắt buộc (MSG-02); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  313 |\n  314 |         for (const field of c.empty) {\n> 315 |           expect.soft(requiredShown(field, shown), `ô ${field} trống phải báo bắt buộc (MSG-02); thấy: ${JSON.stringify(shown)}`).toBe(true);\n      |                                                                                                                                   ^\n  316 |         }\n  317 |         expect.soft(shown.general, 'MSG-01 không đạt AC-2 (Q12)').not.toContain(messages.invalidCredentials);\n  318 |         gateThenFail('BUG-02: bấm Login khi trống chỉ báo \"Invalid email or password\", không báo ô bắt buộc');\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:315:131",
+        "Error: ô password trống phải báo bắt buộc (MSG-02); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  313 |\n  314 |         for (const field of c.empty) {\n> 315 |           expect.soft(requiredShown(field, shown), `ô ${field} trống phải báo bắt buộc (MSG-02); thấy: ${JSON.stringify(shown)}`).toBe(true);\n      |                                                                                                                                   ^\n  316 |         }\n  317 |         expect.soft(shown.general, 'MSG-01 không đạt AC-2 (Q12)').not.toContain(messages.invalidCredentials);\n  318 |         gateThenFail('BUG-02: bấm Login khi trống chỉ báo \"Invalid email or password\", không báo ô bắt buộc');\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:315:131",
+        "Error: MSG-01 không đạt AC-2 (Q12)\n\nexpect(received).not.toContain(expected) // indexOf\n\nExpected value: not \"Invalid email or password\"\nReceived array:     [\"Invalid email or password\"]\n\n  315 |           expect.soft(requiredShown(field, shown), `ô ${field} trống phải báo bắt buộc (MSG-02); thấy: ${JSON.stringify(shown)}`).toBe(true);\n  316 |         }\n> 317 |         expect.soft(shown.general, 'MSG-01 không đạt AC-2 (Q12)').not.toContain(messages.invalidCredentials);\n      |                                                                       ^\n  318 |         gateThenFail('BUG-02: bấm Login khi trống chỉ báo \"Invalid email or password\", không báo ô bắt buộc');\n  319 |       });\n  320 |     }\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:317:71"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "fail",
+          "description": "BUG-02: bấm Login khi trống chỉ báo \"Invalid email or password\", không báo ô bắt buộc"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-010",
+      "title": "TC-010 Bấm Login khi chỉ trống email, mật khẩu có giá trị",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 4593,
+      "retry_count": 0,
+      "error": "Error: ô email trống phải báo bắt buộc (MSG-02); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}",
+      "errors": [
+        "Error: ô email trống phải báo bắt buộc (MSG-02); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}",
+        "Error: MSG-01 không đạt AC-2 (Q12)"
+      ],
+      "error_details": [
+        "Error: ô email trống phải báo bắt buộc (MSG-02); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  313 |\n  314 |         for (const field of c.empty) {\n> 315 |           expect.soft(requiredShown(field, shown), `ô ${field} trống phải báo bắt buộc (MSG-02); thấy: ${JSON.stringify(shown)}`).toBe(true);\n      |                                                                                                                                   ^\n  316 |         }\n  317 |         expect.soft(shown.general, 'MSG-01 không đạt AC-2 (Q12)').not.toContain(messages.invalidCredentials);\n  318 |         gateThenFail('BUG-02: bấm Login khi trống chỉ báo \"Invalid email or password\", không báo ô bắt buộc');\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:315:131",
+        "Error: MSG-01 không đạt AC-2 (Q12)\n\nexpect(received).not.toContain(expected) // indexOf\n\nExpected value: not \"Invalid email or password\"\nReceived array:     [\"Invalid email or password\"]\n\n  315 |           expect.soft(requiredShown(field, shown), `ô ${field} trống phải báo bắt buộc (MSG-02); thấy: ${JSON.stringify(shown)}`).toBe(true);\n  316 |         }\n> 317 |         expect.soft(shown.general, 'MSG-01 không đạt AC-2 (Q12)').not.toContain(messages.invalidCredentials);\n      |                                                                       ^\n  318 |         gateThenFail('BUG-02: bấm Login khi trống chỉ báo \"Invalid email or password\", không báo ô bắt buộc');\n  319 |       });\n  320 |     }\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:317:71"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "fail",
+          "description": "BUG-02: bấm Login khi trống chỉ báo \"Invalid email or password\", không báo ô bắt buộc"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-011",
+      "title": "TC-011 Bấm Login khi chỉ trống mật khẩu, email hợp lệ",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 4554,
+      "retry_count": 0,
+      "error": "Error: ô password trống phải báo bắt buộc (MSG-02); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}",
+      "errors": [
+        "Error: ô password trống phải báo bắt buộc (MSG-02); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}",
+        "Error: MSG-01 không đạt AC-2 (Q12)"
+      ],
+      "error_details": [
+        "Error: ô password trống phải báo bắt buộc (MSG-02); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  313 |\n  314 |         for (const field of c.empty) {\n> 315 |           expect.soft(requiredShown(field, shown), `ô ${field} trống phải báo bắt buộc (MSG-02); thấy: ${JSON.stringify(shown)}`).toBe(true);\n      |                                                                                                                                   ^\n  316 |         }\n  317 |         expect.soft(shown.general, 'MSG-01 không đạt AC-2 (Q12)').not.toContain(messages.invalidCredentials);\n  318 |         gateThenFail('BUG-02: bấm Login khi trống chỉ báo \"Invalid email or password\", không báo ô bắt buộc');\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:315:131",
+        "Error: MSG-01 không đạt AC-2 (Q12)\n\nexpect(received).not.toContain(expected) // indexOf\n\nExpected value: not \"Invalid email or password\"\nReceived array:     [\"Invalid email or password\"]\n\n  315 |           expect.soft(requiredShown(field, shown), `ô ${field} trống phải báo bắt buộc (MSG-02); thấy: ${JSON.stringify(shown)}`).toBe(true);\n  316 |         }\n> 317 |         expect.soft(shown.general, 'MSG-01 không đạt AC-2 (Q12)').not.toContain(messages.invalidCredentials);\n      |                                                                       ^\n  318 |         gateThenFail('BUG-02: bấm Login khi trống chỉ báo \"Invalid email or password\", không báo ô bắt buộc');\n  319 |       });\n  320 |     }\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:317:71"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "fail",
+          "description": "BUG-02: bấm Login khi trống chỉ báo \"Invalid email or password\", không báo ô bắt buộc"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-012",
+      "title": "TC-012 Email sai định dạng thiếu @",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 4212,
+      "retry_count": 0,
+      "error": "Error: phải báo email sai định dạng (MSG-03); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}",
+      "errors": [
+        "Error: phải báo email sai định dạng (MSG-03); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}",
+        "Error: MSG-01 không đạt AC-3 (Q12)"
+      ],
+      "error_details": [
+        "Error: phải báo email sai định dạng (MSG-03); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  336 |       await expect.soft(page, `URL vẫn /#/auth/login ${CORRECT}`).toHaveURL(LOGIN_URL);\n  337 |       expect.soft(anyToken(attempt), `không có access_token ${CORRECT}`).toBe(false);\n> 338 |       expect.soft(formatShown(shown), `phải báo email sai định dạng (MSG-03); thấy: ${JSON.stringify(shown)}`).toBe(true);\n      |                                                                                                                ^\n  339 |       expect.soft(shown.general, 'MSG-01 không đạt AC-3 (Q12)').not.toContain(messages.invalidCredentials);\n  340 |       gateThenFail('BUG-03: email sai định dạng chỉ báo \"Invalid email or password\"');\n  341 |     });\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:338:112",
+        "Error: MSG-01 không đạt AC-3 (Q12)\n\nexpect(received).not.toContain(expected) // indexOf\n\nExpected value: not \"Invalid email or password\"\nReceived array:     [\"Invalid email or password\"]\n\n  337 |       expect.soft(anyToken(attempt), `không có access_token ${CORRECT}`).toBe(false);\n  338 |       expect.soft(formatShown(shown), `phải báo email sai định dạng (MSG-03); thấy: ${JSON.stringify(shown)}`).toBe(true);\n> 339 |       expect.soft(shown.general, 'MSG-01 không đạt AC-3 (Q12)').not.toContain(messages.invalidCredentials);\n      |                                                                     ^\n  340 |       gateThenFail('BUG-03: email sai định dạng chỉ báo \"Invalid email or password\"');\n  341 |     });\n  342 |\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:339:69"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "fail",
+          "description": "BUG-03: email sai định dạng chỉ báo \"Invalid email or password\""
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-013",
+      "title": "TC-013 Biến thể email sai định dạng: thiếu tên miền, có khoảng trắng, hai dấu @",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 9291,
+      "retry_count": 0,
+      "error": "Error: usermxrrbetu80j4@: phải báo email sai định dạng (MSG-03); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}",
+      "errors": [
+        "Error: usermxrrbetu80j4@: phải báo email sai định dạng (MSG-03); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}",
+        "Error: usermxrrbetu80j4@: MSG-01 không đạt AC-3 (Q12)",
+        "Error: us ermxrrbetu80j4@example.com: phải báo email sai định dạng (MSG-03); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}",
+        "Error: us ermxrrbetu80j4@example.com: MSG-01 không đạt AC-3 (Q12)",
+        "Error: usermxrrbetu80j4@@example.com: phải báo email sai định dạng (MSG-03); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}",
+        "Error: usermxrrbetu80j4@@example.com: MSG-01 không đạt AC-3 (Q12)"
+      ],
+      "error_details": [
+        "Error: usermxrrbetu80j4@: phải báo email sai định dạng (MSG-03); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  354 |             expect.soft(lp.page.url(), `${email}: URL vẫn /#/auth/login ${CORRECT}`).toMatch(LOGIN_URL);\n  355 |             expect.soft(anyToken(attempt), `${email}: không có access_token ${CORRECT}`).toBe(false);\n> 356 |             expect.soft(formatShown(shown), `${email}: phải báo email sai định dạng (MSG-03); thấy: ${JSON.stringify(shown)}`).toBe(true);\n      |                                                                                                                                ^\n  357 |             expect.soft(shown.general, `${email}: MSG-01 không đạt AC-3 (Q12)`).not.toContain(messages.invalidCredentials);\n  358 |           }\n  359 |           await lp.page.context().close();\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:356:128\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:346:9",
+        "Error: usermxrrbetu80j4@: MSG-01 không đạt AC-3 (Q12)\n\nexpect(received).not.toContain(expected) // indexOf\n\nExpected value: not \"Invalid email or password\"\nReceived array:     [\"Invalid email or password\"]\n\n  355 |             expect.soft(anyToken(attempt), `${email}: không có access_token ${CORRECT}`).toBe(false);\n  356 |             expect.soft(formatShown(shown), `${email}: phải báo email sai định dạng (MSG-03); thấy: ${JSON.stringify(shown)}`).toBe(true);\n> 357 |             expect.soft(shown.general, `${email}: MSG-01 không đạt AC-3 (Q12)`).not.toContain(messages.invalidCredentials);\n      |                                                                                     ^\n  358 |           }\n  359 |           await lp.page.context().close();\n  360 |         });\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:357:85\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:346:9",
+        "Error: us ermxrrbetu80j4@example.com: phải báo email sai định dạng (MSG-03); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  354 |             expect.soft(lp.page.url(), `${email}: URL vẫn /#/auth/login ${CORRECT}`).toMatch(LOGIN_URL);\n  355 |             expect.soft(anyToken(attempt), `${email}: không có access_token ${CORRECT}`).toBe(false);\n> 356 |             expect.soft(formatShown(shown), `${email}: phải báo email sai định dạng (MSG-03); thấy: ${JSON.stringify(shown)}`).toBe(true);\n      |                                                                                                                                ^\n  357 |             expect.soft(shown.general, `${email}: MSG-01 không đạt AC-3 (Q12)`).not.toContain(messages.invalidCredentials);\n  358 |           }\n  359 |           await lp.page.context().close();\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:356:128\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:346:9",
+        "Error: us ermxrrbetu80j4@example.com: MSG-01 không đạt AC-3 (Q12)\n\nexpect(received).not.toContain(expected) // indexOf\n\nExpected value: not \"Invalid email or password\"\nReceived array:     [\"Invalid email or password\"]\n\n  355 |             expect.soft(anyToken(attempt), `${email}: không có access_token ${CORRECT}`).toBe(false);\n  356 |             expect.soft(formatShown(shown), `${email}: phải báo email sai định dạng (MSG-03); thấy: ${JSON.stringify(shown)}`).toBe(true);\n> 357 |             expect.soft(shown.general, `${email}: MSG-01 không đạt AC-3 (Q12)`).not.toContain(messages.invalidCredentials);\n      |                                                                                     ^\n  358 |           }\n  359 |           await lp.page.context().close();\n  360 |         });\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:357:85\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:346:9",
+        "Error: usermxrrbetu80j4@@example.com: phải báo email sai định dạng (MSG-03); thấy: {\"general\":[\"Invalid email or password\"],\"email\":[],\"password\":[],\"anyError\":[\"Invalid email or password\"]}\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  354 |             expect.soft(lp.page.url(), `${email}: URL vẫn /#/auth/login ${CORRECT}`).toMatch(LOGIN_URL);\n  355 |             expect.soft(anyToken(attempt), `${email}: không có access_token ${CORRECT}`).toBe(false);\n> 356 |             expect.soft(formatShown(shown), `${email}: phải báo email sai định dạng (MSG-03); thấy: ${JSON.stringify(shown)}`).toBe(true);\n      |                                                                                                                                ^\n  357 |             expect.soft(shown.general, `${email}: MSG-01 không đạt AC-3 (Q12)`).not.toContain(messages.invalidCredentials);\n  358 |           }\n  359 |           await lp.page.context().close();\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:356:128\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:346:9",
+        "Error: usermxrrbetu80j4@@example.com: MSG-01 không đạt AC-3 (Q12)\n\nexpect(received).not.toContain(expected) // indexOf\n\nExpected value: not \"Invalid email or password\"\nReceived array:     [\"Invalid email or password\"]\n\n  355 |             expect.soft(anyToken(attempt), `${email}: không có access_token ${CORRECT}`).toBe(false);\n  356 |             expect.soft(formatShown(shown), `${email}: phải báo email sai định dạng (MSG-03); thấy: ${JSON.stringify(shown)}`).toBe(true);\n> 357 |             expect.soft(shown.general, `${email}: MSG-01 không đạt AC-3 (Q12)`).not.toContain(messages.invalidCredentials);\n      |                                                                                     ^\n  358 |           }\n  359 |           await lp.page.context().close();\n  360 |         });\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:357:85\n    at <repo>\\tests\\specs\\toolshop-login-screen.spec.ts:346:9"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "fail",
+          "description": "BUG-03: email sai định dạng (3 biến thể) chỉ báo \"Invalid email or password\""
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-014",
+      "title": "TC-014 Email đúng định dạng không có trong hệ thống, mật khẩu ngẫu nhiên",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 3497,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": []
+    },
+    {
+      "tc_id": "TC-015",
+      "title": "TC-015 Thông báo lỗi của màn hình đăng nhập bằng tiếng Anh",
+      "spec": "tests/specs/toolshop-login-screen.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 5807,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "M2",
+          "description": "Chỉ có MSG-01, không cần đọc thêm"
+        }
+      ]
+    }
+  ]
+}
