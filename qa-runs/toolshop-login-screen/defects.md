@@ -32,7 +32,7 @@ Các bug dưới đây dùng chung môi trường sau; bug nào khác ghi riêng
 - **Hệ thống**: Toolshop bản `sprint5-with-bugs`. Bản công khai cùng phiên bản, chỉ để tham chiếu: https://with-bugs.practicesoftwaretesting.com (không chạy test trên bản này).
 - **Nơi chạy**: bản sao Toolshop dựng bằng Docker trên máy cục bộ, UI http://127.0.0.1:4200, API http://127.0.0.1:8091. Giao diện gọi API qua `localhost:8091`, cùng máy và cùng cổng (O-03, cấu hình môi trường, không phải bug).
 - **Trình duyệt**: Chromium 160.0.8195.19 (Playwright 1.66.0), headless, cửa sổ 1280×720 khi tái hiện; Windows 11.
-- **Code test**: commit `85e6a2c`.
+- **Code test**: commit `4eca758` (`code_hash` `634632cc91fd`; lúc chạy là commit `85e6a2c` cộng các thay đổi chưa commit, nay nằm trong `4eca758`).
   - Lần chạy dùng khi viết report: chính thức `run-20261217-152503`, `run-20261217-152540`; evidence `evidence-20261217-152854`, `evidence-20261217-152934`.
   - Lần chạy chính thức cuối cùng, sau khi thêm TC-005: `run-20261217-161051`, `run-20261217-161109`; evidence `evidence-20261217-161134`, `evidence-20261217-161154`. Mỗi test của BUG-01 → BUG-04 fail đúng assertion của bug như trước (`triage.md`).
 - **Tái hiện độc lập**: script riêng `tests/repro/toolshop-login-screen.repro.ts` (lệnh `npm run repro -- toolshop-login-screen`), không dùng code test: locator theo id / class CSS, gửi form bằng phím Enter thay vì bấm nút, mỗi lần thử một phiên trình duyệt mới. Mỗi tình huống chạy 2 lần; kết quả và ảnh nằm ở thư mục `manual/` của từng bug.

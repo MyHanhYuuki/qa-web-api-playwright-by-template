@@ -109,7 +109,7 @@ Phạm vi: 66 file văn bản sẽ commit (thay đổi từ `85e6a2c` và file c
 | L3 | Lớn | Chủ đồ án xác nhận HITL #0 bổ sung 1, HITL #1, HITL #2 ngày 2026-12-17; ghi ở intake.md, q-and-a.md, ke-hoach-kiem-thu.md | orchestrator | Không còn chữ "xem lại sau" |
 | L4 | Lớn | `docs/ai-log.md`: thêm mục #2 → #6 (S-01, seed 3 lần ở S-02, TC-006 xanh giả, regex `/valid email/`, thăm dò TC-005); cập nhật "Số mục" | doc-writer | Số liệu đối chiếu `intake.md`, `review-script-gen.md`, `triage.md`; `check:docs` 0 ERROR |
 | N1 | Nhỏ | `defects.md`: dòng "Tần suất" của 4 bug trích cặp `161051` / `161109` và evidence `161134` / `161154` là hiện tại; cặp `1525xx` ghi là lần xuất hiện bổ sung | doc-writer | Đối chiếu từng TC với JSON của 4 lần chạy; `check:docs` 0 ERROR |
-| N2 | Nhỏ | Xử lý sau khi commit | – | Sau commit |
+| N2 | Nhỏ | Ghi commit `4eca758` cạnh `code_hash` `634632cc91fd` ở triage.md và defects.md | orchestrator | `check:docs` 0 ERROR |
 | N3 | Nhỏ | `triage.md`: thêm mục "Giới hạn đã biết của code test"; sửa code cùng đợt BUG-05, chưa đổi code để các lần chạy chính thức vẫn khớp `code_hash` | doc-writer | `check:docs` 0 ERROR |
 | N4 | Nhỏ | `known-issues.md` (mục "Ghi chú", dạng văn xuôi) và `docs/ke-hoach-kiem-thu.md` (tiêu chí nhóm 1): ghi ngoại lệ BUG-05; README nhắc lại | doc-writer | `check:docs` 0 ERROR (kiểm mã BUG-xx đạt) |
 | N5 | Nhỏ | `triage.md`: ghi nguyên nhân TC-004 đỏ 2/8 chưa xác định, thời gian chờ 15 giây có thể che triệu chứng BUG-05, việc theo dõi ở đợt BUG-05 | doc-writer | `check:docs` 0 ERROR |

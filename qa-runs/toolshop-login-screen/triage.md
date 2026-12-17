@@ -16,7 +16,7 @@ Báo cáo phân loại kết quả lần chạy chính thức của bộ test m�
   1. Nhóm test khoá tài khoản seed lại cơ sở dữ liệu.
   2. Một lần chạy gửi khoảng 3.000 request, trong đó có nhiều lần đăng nhập sai; lưu lượng này không được gửi tới máy chủ công khai của người khác.
   3. Dữ liệu dùng chung của bản công khai làm kết quả không lặp lại được.
-- **Phiên bản code test**: commit `85e6a2c` cộng thay đổi thêm TC-005; `code_hash` `634632cc91fd`. Lần chạy chính thức và lần chạy evidence dưới đây có cùng `code_hash` và `spec_hashes`.
+- **Phiên bản code test**: commit `85e6a2c` cộng các thay đổi chưa commit lúc chạy (TC-005, `signOut`, lệnh seed), nay nằm trong commit `4eca758`; `code_hash` `634632cc91fd`. Lần chạy chính thức và lần chạy evidence dưới đây có cùng `code_hash` và `spec_hashes`.
 - **Người phân loại**: executor-playwright
 
 ## Triage Report: run-20261217-161051 và run-20261217-161109
