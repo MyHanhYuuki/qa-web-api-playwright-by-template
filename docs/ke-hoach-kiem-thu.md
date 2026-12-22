@@ -63,7 +63,7 @@ Kế hoạch kiểm thử màn hình đăng nhập Toolshop: test gì, bằng c�
 - **Bug đã biết**: test của bug đã biết vẫn chạy và báo Failed có chủ đích (helper `gateThenFail`: kiểm phần đang đúng trước, rồi đánh dấu phần lỗi), không dùng `skip`.
 - **Tái hiện độc lập**: script repro riêng, chạy 2 lần.
 - **Tự động hoá**: Page Object, getByTestId / role; `npm run lint`, `typecheck`.
-- **Hồi quy theo CI**: chưa có CI (HITL #0, câu hỏi Q8).
+- **Hồi quy theo CI**: lúc chạy đồ án chưa có CI (HITL #0, câu hỏi Q8). Từ 2026-12-22, CI (`.github/workflows/checks.yml`) chỉ chạy kiểm tra không cần hệ thống được test: typecheck, lint, test đơn vị, `check:docs`, RTM khớp bản đã commit; test tới Toolshop vẫn chạy tay cục bộ.
 - **Lịch chạy**:
   - Nhóm thường chạy trước.
   - Nhóm `@lockout` chạy sau, riêng, 1 worker, không song song, `retries: 0`.
@@ -188,3 +188,4 @@ Quy tắc giao tiếp theo `pipeline-principles-core.md`.
 | 2026-12-15 | Bản 1.0 |
 | 2026-12-16 | Bản 1.1. Sửa ba điểm theo điều kiện duyệt ở Q15: ngân sách khám phá, cách đặt `.env` theo `CLAUDE.md`, ngoài phạm vi thêm quên mật khẩu và vai admin |
 | 2026-12-17 | Bản 1.2. Cập nhật trạng thái sau HITL #2, HITL #3 và lần chạy chính thức. Sửa ngân sách theo Chốt HITL #0 bổ sung 3 (bản trước còn ghi "300 request mỗi lần chạy chính thức"). Thêm link bản công khai để tham chiếu; viết lại tiêu chí ở mục 7 thành danh sách; ghi ngoại lệ BUG-05 ở tiêu chí kết thúc nhóm 1 |
+| 2026-12-22 | Mục 5: thêm CI chạy kiểm tra không cần hệ thống được test; tiêu chí ở mục 7 giữ nguyên như lúc chạy đồ án |

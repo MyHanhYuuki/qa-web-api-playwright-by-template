@@ -41,4 +41,4 @@ Theo `docs/qa-kit/rules-core.md` C-24 đến C-34 (ngôn ngữ tài liệu: ti�
 ## Git
 - Hỏi người dùng trước mỗi commit và push (C-35). Repo public trên GitHub, chỉ push khi người dùng duyệt.
 - Tác giả commit: MyHanhYuuki (email noreply của GitHub, đặt trong git config của repo); không thêm dòng `Co-Authored-By` (C-37).
-- Nhánh chính: main; chưa có CI.
+- Nhánh chính: main; CI `.github/workflows/checks.yml` chạy kiểm tra không cần hệ thống được test (typecheck, lint, test đơn vị, `check:docs`, RTM khớp bản đã commit).

@@ -126,6 +126,14 @@ Chi tiết: `qa-runs/toolshop-login-screen/triage.md` (kết quả, quyết đ�
 
 Kết quả chạy ghi vào `qa-runs/toolshop-login-screen/run-results/`.
 
+### Kiểm tra tự động (CI)
+
+Workflow `.github/workflows/checks.yml` chạy ở mỗi lần push lên `main` và mỗi pull request.
+
+- **Kiểm**: `typecheck`, `lint`, `test:unit`, `check:docs`; `rtm` dựng lại từ kết quả lần chạy chính thức đã commit và phải khớp bản trong `qa-runs/`.
+- **Không kiểm**: test tới Toolshop; kết quả đó là của lần chạy chính thức cục bộ.
+- **Bảng tóm tắt**: lấy từ kết quả thật của từng bước.
+
 ## Bản đồ repo
 
 | Đường dẫn | Nội dung |
@@ -167,3 +175,4 @@ Toolshop (Practice Software Testing) có giấy phép riêng: không được d�
 | 2026-12-17 | Cập nhật kết quả lần chạy chính thức cuối, trạng thái tiêu chí kết thúc, điều kiện của nhóm `@lockout` và các AC đạt / chưa đạt |
 | 2026-12-18 | Thêm bảng so sánh bản công khai và bản chạy test, và ví dụ về các lỗi cài sẵn ngoài phạm vi trên trang chủ |
 | 2026-12-18 | Ghi phiên bản kit dùng để dựng đồ án |
+| 2026-12-22 | Thêm mục "Kiểm tra tự động (CI)" |
