@@ -9,6 +9,15 @@
 - **Phiên bản kit**: qa-agent-kit v0.2.0, bản trước khi đưa các bài học của đồ án này về kit. Kit về sau có thể khác ở cách chạy chính thức và mẫu tài liệu; đồ án giữ nguyên phiên bản đã dùng.
 - **Cập nhật**: 2026-12-18
 
+## Summary (English)
+
+- **System under test**: Toolshop `sprint5-with-bugs` (Practice Software Testing), run locally with Docker
+- **Scope**: login screen `/#/auth/login` and login API `POST /users/login`, 7 AC, 19 test cases
+- **Outcome**: last official run 2026-12-17: 11 Passed, 8 Failed due to 4 known bugs (BUG-01 → BUG-04); AC met 1/7
+- **Approach**: full test process on a single feature with Playwright (UI and API), TypeScript, built from the qa-agent-kit template, topic `web-api-playwright`; each step has an executing agent, a reviewing agent and a human approval gate (HITL #0 → #3)
+- **How to run**: section [Cách chạy](#cách-chạy) (in Vietnamese)
+- **Documents**: [test plan](docs/ke-hoach-kiem-thu.md), [triage](qa-runs/toolshop-login-screen/triage.md), [bug reports](qa-runs/toolshop-login-screen/defects.md), [traceability matrix](qa-runs/toolshop-login-screen/rtm.md)
+
 ## Tóm tắt
 
 Đồ án chạy trọn quy trình kiểm thử trên một tính năng duy nhất là đăng nhập: tiếp nhận yêu cầu, phân tích đặc tả và khám phá, thiết kế test case, viết test tự động, chạy chính thức, phân loại kết quả, viết bug report và ma trận truy vết.
@@ -176,3 +185,4 @@ Toolshop (Practice Software Testing) có giấy phép riêng: không được d�
 | 2026-12-18 | Thêm bảng so sánh bản công khai và bản chạy test, và ví dụ về các lỗi cài sẵn ngoài phạm vi trên trang chủ |
 | 2026-12-18 | Ghi phiên bản kit dùng để dựng đồ án |
 | 2026-12-22 | Thêm mục "Kiểm tra tự động (CI)" |
+| 2026-12-24 | Thêm mục Summary (English) |
